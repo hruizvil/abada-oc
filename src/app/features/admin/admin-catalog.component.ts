@@ -75,7 +75,7 @@ export class AdminCatalogComponent implements OnInit {
   tag(p: CardProduct): { text: string; cls: string } | null {
     if (!p.active) return { text: 'Inactive', cls: 'grey' };
     if (!p.stripePriceId) return { text: 'Not on sale yet', cls: 'warn' };
-    if (p.highlight) return { text: 'Best value', cls: '' };
+    if (p.highlight) return { text: 'Most popular', cls: '' };
     if (p.visibility === 'private') return { text: 'Private link', cls: 'grey' };
     if (p.oncePerAccount) return { text: 'Once per account', cls: 'grey' };
     return null;

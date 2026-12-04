@@ -89,7 +89,7 @@ export interface CardProduct {
   shared?: boolean;
   /** Gift credit: dollar value received (≥ priceUsd when there's a bonus). */
   valueUsd?: number;
-  /** Featured in the store (shows a "Best value" accent). */
+  /** Featured in the store (shows a "Most popular" accent). */
   highlight?: boolean;
   /** Set once the Stripe Price exists; until then the product can't be bought. */
   stripePriceId?: string | null;

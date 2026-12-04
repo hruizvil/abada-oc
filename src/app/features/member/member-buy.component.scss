@@ -18,7 +18,7 @@
 
 .price {
   height: 100%;
-  position: relative; // anchor the floating "Best value" badge
+  position: relative; // anchor the floating "Most popular" badge
   .amt { color: $ink; font-size: 30px; }
   ul { margin-bottom: 16px; }
   // Pin the action to the bottom so buttons line up when content differs in length.

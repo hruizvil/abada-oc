@@ -46,7 +46,7 @@
       <div class="cards-grid">
         @for (c of cards; track c.name) {
           <a class="card-item" [class.best]="c.best" routerLink="/member/buy" [attr.aria-label]="'Buy the ' + c.name + ', $' + c.price">
-            @if (c.best) { <div class="best-badge">Best value</div> }
+            @if (c.best) { <div class="best-badge">Most popular</div> }
             <div class="card-name">{{ c.name }}</div>
             <div class="card-amount">
               <span class="currency">$</span><span class="price">{{ c.price }}</span>

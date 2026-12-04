@@ -23,7 +23,7 @@ export class MemberBuyComponent {
   ];
 
   protected tag(p: CardProduct): string {
-    if (p.highlight) return 'Best value';
+    if (p.highlight) return 'Most popular';
     if (p.oncePerAccount) return 'New students';
     if (p.shared) return 'Family';
     if (p.kind === 'gift') return 'Gift';

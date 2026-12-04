@@ -23,7 +23,7 @@
       @for (p of s.catalog(); track p.id) {
         @if (p.stripePriceId) {
           <article class="price" [class.best]="p.highlight">
-            @if (p.highlight) { <span class="badge">Best value</span> }
+            @if (p.highlight) { <span class="badge">Most popular</span> }
             <div class="top">
               <h3>{{ p.label }}</h3>
               @if (!p.highlight && tag(p); as t) { <span class="pill grey">{{ t }}</span> }
