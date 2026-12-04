@@ -133,12 +133,10 @@ export class MemberStore {
     try {
       const profile = await this.members.ensureProfile(user);
       this.profile.set(profile);
-      // Admins manage from the admin area, not the member storefront.
-      if (this.isBrowser && profile?.role === 'admin') {
-        void this.router.navigate(['/admin']);
-        return;
-      }
-      if (this.isBrowser && profile && !profile.firstName) this.showNamePrompt.set(true);
+      // Admins land in the admin area on sign-in/page load; member data still loads so a later /member visit works.
+      const isAdmin = profile?.role === 'admin';
+      if (this.isBrowser && isAdmin && location.pathname.startsWith('/member')) void this.router.navigate(['/admin']);
+      if (this.isBrowser && profile && !isAdmin && !profile.firstName) this.showNamePrompt.set(true);
 
       const [cards, catalog, slots, history, payments] = await Promise.all([
         this.members.getCards(user.uid),
