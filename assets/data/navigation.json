@@ -36,7 +36,8 @@
       "hasDropdown": true,
       "children": [
         { "id": "classes-kids", "label": "Kids", "route": "/classes/kids", "order": 1 },
-        { "id": "classes-adults", "label": "Teens & Adults", "route": "/classes/adults", "order": 2 }
+        { "id": "classes-adults", "label": "Teens & Adults", "route": "/classes/adults", "order": 2 },
+        { "id": "classes-pricing", "label": "Pricing", "route": "/pricing", "order": 3 }
       ]
     },
     {
