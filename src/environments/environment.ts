@@ -39,7 +39,7 @@ export const environment = {
   // "under construction" page and NO account/profile is created for them. This is a soft
   // UI gate — member data is still protected by Firestore rules (own-data-only). Set
   // `memberBeta: false` to open the member area to everyone. Admins must be on this list too.
-  memberBeta: true,
+  memberBeta: false,
   memberAllowlist: [
     'capoeiraoc@gmail.com',            // Mosquito (studio / admin)
     'firstlight.tournament@gmail.com', // Hugo (admin)
