@@ -16,6 +16,10 @@
   } @else if (s.catalog()!.length === 0) {
     <section class="card"><p class="empty">Class cards aren't available to buy just yet. Check back soon.</p></section>
   } @else {
+    <div class="refund-banner" role="note">
+      <app-icon name="info" />
+      <p><b>All sales are final.</b> Class cards are non-refundable and non-transferable.</p>
+    </div>
     <div class="prices">
       @for (p of s.catalog(); track p.id) {
         <article class="price" [class.best]="p.highlight">
@@ -40,7 +44,7 @@
         </article>
       }
     </div>
-    <p class="fine">You'll pay securely on Stripe and come straight back here. Your classes show up on your account within seconds. All sales are final — class cards are non-refundable.</p>
+    <p class="fine">You'll pay securely on Stripe and come straight back here. Your classes show up on your account within seconds.</p>
   }
 } @else {
   <div class="prices">
