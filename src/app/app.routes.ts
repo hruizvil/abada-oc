@@ -5,6 +5,7 @@ import { AboutLandingComponent } from './features/about/about-landing.component'
 import { AboutComponent } from './features/about/about.component';
 import { ContactComponent } from './features/contact/contact.component';
 import { ClassesComponent } from './features/classes/classes.component';
+import { PricingComponent } from './features/pricing/pricing.component';
 import { RentalComponent } from './features/rental/rental.component';
 import { EventsComponent } from './features/events/events.component';
 import { GalleryComponent } from './features/gallery/gallery.component';
@@ -81,6 +82,11 @@ export const routes: Routes = [
     path: 'classes/adults',
     component: ClassesComponent,
     data: { seo: 'classesAdults', audience: 'adults' }
+  },
+  {
+    path: 'pricing',
+    component: PricingComponent,
+    data: { seo: 'pricing' }
   },
   {
     path: 'events',

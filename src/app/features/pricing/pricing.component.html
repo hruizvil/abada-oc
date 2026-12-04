@@ -1,0 +1,82 @@
+<div class="pricing-page">
+  <!-- Hero -->
+  <section class="pricing-hero">
+    <div class="container">
+      <h1>Pricing</h1>
+      <p>Two ways to train — a monthly membership or a prepaid class card. Same rates for kids and adults.</p>
+      <span class="free-pill">★ Your first class is always free</span>
+    </div>
+  </section>
+
+  <!-- Monthly memberships -->
+  <section class="price-block memberships">
+    <div class="container">
+      <div class="block-header">
+        <h2>Monthly memberships</h2>
+        <p class="block-subtitle">Ongoing training, billed monthly · set up in person at the studio</p>
+      </div>
+
+      <div class="pricing-grid">
+        @for (m of memberships; track m.tier) {
+          <div class="pricing-card" [class.popular]="m.popular">
+            @if (m.popular) { <div class="popular-badge">Most popular</div> }
+            <div class="pricing-tier">{{ m.tier }}</div>
+            <div class="pricing-amount">
+              <span class="currency">$</span><span class="price">{{ m.price }}</span><span class="period">/month</span>
+            </div>
+            <div class="pricing-description">{{ m.desc }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="block-note">
+        <p>Memberships are set up in person — talk to Professor Mosquito before or after class to join.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Class cards -->
+  <section class="price-block cards">
+    <div class="container">
+      <div class="block-header">
+        <h2>Class cards</h2>
+        <p class="block-subtitle">Prepaid classes, no monthly commitment · buy online and use anytime before they expire</p>
+      </div>
+
+      <div class="cards-grid">
+        @for (c of cards; track c.name) {
+          <div class="card-item" [class.best]="c.best">
+            @if (c.best) { <div class="best-badge">Best value</div> }
+            <div class="card-name">{{ c.name }}</div>
+            <div class="card-amount">
+              <span class="currency">$</span><span class="price">{{ c.price }}</span>
+              <span class="per">{{ c.per }}</span>
+            </div>
+            <ul class="card-features">
+              @for (f of c.features; track f) {
+                <li><span class="tick" aria-hidden="true">✓</span>{{ f }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+
+      <div class="block-note">
+        <p>Buy class cards online in your member area (sign in → <strong>Buy classes</strong>), then check in from your
+          phone at class. <strong>All sales are final</strong> — class cards are non-refundable and non-transferable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to start?</h2>
+      <p>Your first class is free — come try it, then pick what fits.</p>
+      <div class="cta-row">
+        <a routerLink="/book" class="cta-button">Book a free trial</a>
+        <a routerLink="/member/buy" class="cta-button ghost">Buy class cards</a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -57,6 +57,14 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     path: '/classes/adults'
   },
 
+  pricing: {
+    title: 'Pricing & Memberships | ABADÁ-Capoeira OC Fountain Valley',
+    description:
+      'Capoeira pricing in Fountain Valley, CA: monthly memberships ($120–$180) and prepaid ' +
+      'class cards (4, 10 or 20 classes). Same rates for kids and adults. First class free.',
+    path: '/pricing'
+  },
+
   schedule: {
     title: 'Class Schedule | ABADÁ-Capoeira OC Fountain Valley',
     description:
