@@ -63,9 +63,9 @@ export class MemberStore {
     return dn ? dn.trim().split(/\s+/)[0] : '';
   });
 
-  /** Cards with classes left that haven't expired, soonest-expiring first (the order they're spent). */
+  /** Cards with classes left that haven't expired, in the order they're spent (see spendOrder). */
   readonly liveCards = computed(() =>
-    (this.cards() ?? []).filter(isLive).sort((a, b) => expiry(a) - expiry(b))
+    (this.cards() ?? []).filter(isLive).sort(spendOrder)
   );
   readonly classesLeft = computed(() => this.liveCards().reduce((s, c) => s + (c.creditsRemaining ?? 0), 0));
 
@@ -245,7 +245,7 @@ export class MemberStore {
     this.armingSlotId.set(null);
   }
 
-  /** Spend 1 class on the soonest-expiring card. Idempotent server-side, so a double tap is harmless. */
+  /** Spend 1 class on the first card in spend order. Idempotent server-side, so a double tap is harmless. */
   async confirmCheckIn(slot: ClassSlot): Promise<void> {
     if (!this.isBrowser || this.checkingInId() || this.isCheckedIn(slot)) return;
     const user = this.auth.user();
@@ -411,6 +411,13 @@ export class MemberStore {
 
 function expiry(c: Card): number {
   return c.expiresAt?.toDate?.().getTime() ?? Infinity;
+}
+
+/** Spend order: soonest expiry first, then oldest purchase (cards without expiry tie on Infinity). */
+function spendOrder(a: Card, b: Card): number {
+  const ea = expiry(a), eb = expiry(b);
+  if (ea !== eb) return ea < eb ? -1 : 1;
+  return (a.purchasedAt?.toMillis?.() ?? 0) - (b.purchasedAt?.toMillis?.() ?? 0);
 }
 
 function isLive(c: Card): boolean {

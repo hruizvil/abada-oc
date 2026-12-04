@@ -37,10 +37,10 @@ export class MemberBuyComponent {
   }
 
   protected features(p: CardProduct): string[] {
-    const months = `Valid ${p.validityMonths} ${p.validityMonths === 1 ? 'month' : 'months'}`;
-    if (p.kind === 'gift') return [`$${p.valueUsd ?? p.priceUsd} toward any card`, months];
-    const out = [`${p.credits ?? 0} classes`, months];
-    if (p.oncePerAccount) out.push('One per account');
+    // Expiry only shows if a product has one (validityMonths > 0); cards are sold without.
+    const months = p.validityMonths > 0 ? [`Valid ${p.validityMonths} ${p.validityMonths === 1 ? 'month' : 'months'}`] : [];
+    if (p.kind === 'gift') return [`$${p.valueUsd ?? p.priceUsd} toward any card`, ...months];
+    const out = [`${p.credits ?? 0} classes`, ...months];
     if (p.shared) out.push('Shared by your family');
     out.push('Check in from your phone');
     return out;

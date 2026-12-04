@@ -30,19 +30,19 @@ export class PricingComponent {
   protected readonly cards = [
     {
       name: 'Starter pass', price: 80, per: '$20 / class',
-      features: ['4 classes', 'Valid 2 months', 'New students — one per account', 'Check in from your phone']
+      features: ['4 classes', 'New students only', 'Check in from your phone']
     },
     {
       name: '4-class card', price: 130, per: '$32.50 / class',
-      features: ['4 classes', 'Valid 2 months', 'Check in from your phone']
+      features: ['4 classes', 'Check in from your phone']
     },
     {
       name: '10-class card', price: 300, per: '$30 / class', best: true,
-      features: ['10 classes', 'Valid 3 months', 'Check in from your phone']
+      features: ['10 classes', 'Check in from your phone']
     },
     {
       name: '20-class card', price: 600, per: '$30 / class',
-      features: ['20 classes', 'Valid 4 months', 'Best for regulars', 'Check in from your phone']
+      features: ['20 classes', 'Best for regulars', 'Check in from your phone']
     }
   ];
 }

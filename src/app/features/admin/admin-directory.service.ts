@@ -9,13 +9,12 @@ export interface Person {
   email: string;
   isAdmin: boolean;
   cards: Card[];
-  /** Cards with classes left that haven't expired, soonest-expiring first. */
+  /** Cards with classes left that haven't expired, in spend order (soonest expiry, then oldest). */
   active: Card[];
   /** Label of the card used next (null = no active card). */
   plan: string | null;
   left: number;
   total: number;
-  expires: Date | null;
   lastCheckin: Date | null;
 }
 
@@ -48,7 +47,7 @@ export class AdminDirectoryService {
         const cards = byUid.get(m.uid) ?? [];
         const active = cards
           .filter((c) => isActive(c, now))
-          .sort((a, b) => expiry(a) - expiry(b));
+          .sort(spendOrder);
         return {
           uid: m.uid,
           name: personName(m),
@@ -59,7 +58,6 @@ export class AdminDirectoryService {
           plan: active[0]?.label ?? null,
           left: active.reduce((s, c) => s + (c.creditsRemaining ?? 0), 0),
           total: active.reduce((s, c) => s + (c.creditsTotal ?? 0), 0),
-          expires: active[0]?.expiresAt?.toDate?.() ?? null,
           lastCheckin: lastIn.get(m.uid) ?? null
         };
       })
@@ -98,6 +96,13 @@ export function personName(m: MemberProfile): string {
 
 function expiry(c: Card): number {
   return c.expiresAt?.toDate?.().getTime() ?? Infinity;
+}
+
+/** Same spend order as the member store: soonest expiry, then oldest purchase. */
+function spendOrder(a: Card, b: Card): number {
+  const ea = expiry(a), eb = expiry(b);
+  if (ea !== eb) return ea < eb ? -1 : 1;
+  return (a.purchasedAt?.toMillis?.() ?? 0) - (b.purchasedAt?.toMillis?.() ?? 0);
 }
 
 function isActive(c: Card, now: number): boolean {

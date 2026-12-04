@@ -40,7 +40,7 @@ export class AdminCatalogComponent implements OnInit {
 
   private blank(): CardProduct {
     return {
-      id: '', label: '', kind: 'classes', credits: 4, validityMonths: 2,
+      id: '', label: '', kind: 'classes', credits: 4, validityMonths: 0,
       priceUsd: 0, visibility: 'public', active: true, sortOrder: 0
     };
   }
@@ -82,7 +82,7 @@ export class AdminCatalogComponent implements OnInit {
   }
 
   features(p: CardProduct): string[] {
-    const months = `Valid ${p.validityMonths} ${p.validityMonths === 1 ? 'month' : 'months'}`;
+    const months = p.validityMonths > 0 ? `Valid ${p.validityMonths} ${p.validityMonths === 1 ? 'month' : 'months'}` : 'Never expires';
     if (p.kind === 'gift') {
       return [`$${p.valueUsd ?? p.priceUsd} toward any card`, months, p.visibility === 'private' ? 'Shared by link, not in the store' : 'Shown in the store'];
     }

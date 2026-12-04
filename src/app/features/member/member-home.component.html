@@ -95,11 +95,15 @@
         <div class="stat-s">{{ s.liveCards().length > 1 ? 'Across ' + s.liveCards().length + ' cards' : next()?.label }}</div>
       </div>
       @if (next(); as n) {
-        <div class="stat">
-          <div class="stat-l">Next to expire</div>
-          <div class="stat-n small">{{ expires(n) || 'No expiry' }}</div>
-          <div class="stat-s">{{ n.label }} · {{ n.creditsRemaining }} left</div>
-        </div>
+        @if (expires(n)) {
+          <div class="stat">
+            <div class="stat-l">Next to expire</div>
+            <div class="stat-n small">{{ expires(n) }}</div>
+            <div class="stat-s">{{ n.label }} · {{ n.creditsRemaining }} left</div>
+          </div>
+        } @else {
+          <div class="stat"><div class="stat-l">Member since</div><div class="stat-n small">{{ memberSince() }}</div><div class="stat-s">Axé!</div></div>
+        }
       }
       <div class="stat"><div class="stat-l">Classes this month</div><div class="stat-n">{{ s.classesThisMonth() }}</div><div class="stat-s">Checked in</div></div>
     </div>
@@ -117,7 +121,7 @@
       <section class="card">
         <div class="card-h">
           <h2>Your cards</h2>
-          @if (s.liveCards().length > 1) { <div class="right"><span class="meta">Check-ins use the card that expires first</span></div> }
+          @if (s.liveCards().length > 1) { <div class="right"><span class="meta">Check-ins use your oldest card first</span></div> }
         </div>
         <div class="rows">
           @for (c of s.liveCards(); track c.id; let first = $first) {

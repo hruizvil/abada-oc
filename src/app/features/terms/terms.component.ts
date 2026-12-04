@@ -11,5 +11,5 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['../privacy/privacy.component.scss']
 })
 export class TermsComponent {
-  readonly lastUpdated = 'September 1, 2026';
+  readonly lastUpdated = 'December 4, 2026';
 }

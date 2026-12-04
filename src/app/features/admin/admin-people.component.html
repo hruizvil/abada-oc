@@ -80,7 +80,7 @@
                     <ul class="cardlist">
                       @for (c of r.cards; track c.id) {
                         <li [class.spent]="isSpent(c)">
-                          {{ c.label }} · {{ c.creditsRemaining }} of {{ c.creditsTotal }} left · expires {{ expiry(c) }}
+                          {{ c.label }} · {{ c.creditsRemaining }} of {{ c.creditsTotal }} left@if (c.expiresAt) { · expires {{ expiry(c) }} }
                           @if (isSpent(c)) { (used up or expired) }
                         </li>
                       }
