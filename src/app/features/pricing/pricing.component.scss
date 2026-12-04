@@ -85,6 +85,53 @@
   }
 }
 
+// How to buy: three numbered steps, then the refund rule on its own line.
+.buy-steps {
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  text-align: center;
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $text-color;
+  }
+
+  .step-n {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: $primary-color;
+    color: white;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .final {
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid $gray-200;
+    font-size: 0.9375rem;
+    color: $text-light;
+
+    strong { color: $text-color; }
+  }
+}
+
 // Membership cards (same look as the old class-page pricing cards)
 .pricing-grid {
   display: grid;
@@ -175,14 +222,39 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     transform: translateY(-4px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: $primary-color;
+    .card-buy { background: $primary-dark; }
+  }
+
+  &:focus-visible { outline: 3px solid rgba($primary-color, 0.35); outline-offset: 2px; }
+
+  // Looks like a button; the whole card is the link (no nested interactive element).
+  .card-buy {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    background: $primary-color;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 0.625rem 1rem;
+    border-radius: 8px;
+    transition: background 0.2s ease;
   }
 
   &.best {
+    .card-buy { background: white; color: $primary-color; }
+    &:hover .card-buy,
+    &:focus-visible .card-buy { background: rgba(255, 255, 255, 0.9); }
+
     background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
     border-color: transparent;
     color: white;
@@ -230,7 +302,7 @@
 
   .card-features {
     list-style: none;
-    margin: 0;
+    margin: 0 0 1.25rem;
     padding: 0;
     display: flex;
     flex-direction: column;

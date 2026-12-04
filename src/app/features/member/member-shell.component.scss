@@ -25,6 +25,18 @@ $header-h: 76px; // site header height on desktop (the sidebar sticks just under
   .eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: $brand-ink; }
   h1 { margin: 6px 0 4px; font-size: 22px; font-weight: 700; color: $ink; }
   .muted { margin: 0 0 20px; font-size: 13.5px; }
+  // What signing in gets you: dark text + brand ticks, so it isn't skimmed past like gray copy.
+  .perks {
+    list-style: none;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 20px;
+    padding: 0;
+    text-align: left;
+    li { font-size: 15px; font-weight: 500; color: $ink; }
+    .tick { color: $brand; font-weight: 700; margin-right: 8px; }
+  }
   .err { margin: 12px 0 0; font-size: 13px; color: $crit; }
   .fine { margin: 18px 0 0; font-size: 13px; color: $muted; a { color: $brand-ink; font-weight: 600; } }
 }

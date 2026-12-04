@@ -45,7 +45,7 @@
 
       <div class="cards-grid">
         @for (c of cards; track c.name) {
-          <div class="card-item" [class.best]="c.best">
+          <a class="card-item" [class.best]="c.best" routerLink="/member/buy" [attr.aria-label]="'Buy the ' + c.name + ', $' + c.price">
             @if (c.best) { <div class="best-badge">Best value</div> }
             <div class="card-name">{{ c.name }}</div>
             <div class="card-amount">
@@ -57,13 +57,18 @@
                 <li><span class="tick" aria-hidden="true">✓</span>{{ f }}</li>
               }
             </ul>
-          </div>
+            <span class="card-buy" aria-hidden="true">Buy this card</span>
+          </a>
         }
       </div>
 
-      <div class="block-note">
-        <p>Buy class cards online in your member area (sign in → <strong>Buy classes</strong>), then check in from your
-          phone at class. <strong>All sales are final</strong> — class cards are non-refundable and non-transferable.</p>
+      <div class="buy-steps">
+        <ol>
+          <li><span class="step-n">1</span>Sign in</li>
+          <li><span class="step-n">2</span>Buy a card</li>
+          <li><span class="step-n">3</span>Check in at class</li>
+        </ol>
+        <p class="final"><strong>All sales are final.</strong> Class cards are non-refundable and non-transferable.</p>
       </div>
     </div>
   </section>
