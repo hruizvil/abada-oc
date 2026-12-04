@@ -8,7 +8,9 @@
 @if (cc.error(); as e) {
   <p class="note-error">{{ e }}</p>
 } @else if (cc.loading() && !cc.data()) {
-  <p class="loading">Loading follow-ups…</p>
+  <app-slow-note />
+  <div class="stats three"><div class="stat"><app-skel w="60%" h="11px" /><div class="stat-n"><app-skel w="44px" h="26px" /></div><app-skel w="40%" h="10px" /></div><div class="stat"><app-skel w="60%" h="11px" /><div class="stat-n"><app-skel w="44px" h="26px" /></div><app-skel w="40%" h="10px" /></div><div class="stat"><app-skel w="60%" h="11px" /><div class="stat-n"><app-skel w="44px" h="26px" /></div><app-skel w="40%" h="10px" /></div></div>
+  <section class="card"><app-skel-rows [rows]="3" /></section>
 }
 
 @if (f(); as f) {

@@ -5,6 +5,7 @@ import { AdminDirectoryService } from './admin-directory.service';
 import { AdminDataService } from './admin-data.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { clock, initials, longDay, studioDay, tone } from '../../shared/ui/format';
+import { LOADING } from '../../shared/ui/loading.component';
 
 interface RosterRow {
   key: string;
@@ -31,7 +32,7 @@ const DAY_MS = 86_400_000;
 @Component({
   selector: 'app-admin-roster',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, LOADING],
   templateUrl: './admin-roster.component.html',
   styleUrls: ['./admin-roster.component.scss']
 })

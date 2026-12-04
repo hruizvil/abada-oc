@@ -5,6 +5,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { MemberStore } from './member-store.service';
 import { IconComponent, IconName } from '../../shared/ui/icon.component';
 import { UiThemeComponent } from '../../shared/ui/ui-theme.component';
+import { LOADING } from '../../shared/ui/loading.component';
 
 interface NavItem {
   label: string;
@@ -22,7 +23,7 @@ interface NavItem {
 @Component({
   selector: 'app-member-shell',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent, UiThemeComponent],
+  imports: [CommonModule, RouterModule, IconComponent, UiThemeComponent, LOADING],
   templateUrl: './member-shell.component.html',
   styleUrls: ['./member-shell.component.scss']
 })

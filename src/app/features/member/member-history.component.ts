@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { MemberStore } from './member-store.service';
 import { LedgerEntry } from './member.model';
 import { clock, fullDate, shortDate } from '../../shared/ui/format';
+import { LOADING } from '../../shared/ui/loading.component';
 
 /** History: the member's own check-ins and card purchases, newest first, with simple totals. */
 @Component({
   selector: 'app-member-history',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LOADING],
   templateUrl: './member-history.component.html',
   styleUrls: ['./member-history.component.scss']
 })

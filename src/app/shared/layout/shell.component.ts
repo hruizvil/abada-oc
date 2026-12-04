@@ -8,6 +8,7 @@ import { MemberService } from '../../features/member/member.service';
 import { AdminDataService } from '../../features/admin/admin-data.service';
 import { AdminDirectoryService } from '../../features/admin/admin-directory.service';
 import { UiThemeComponent } from '../ui/ui-theme.component';
+import { LOADING } from '../ui/loading.component';
 
 type Icon = 'grid' | 'users' | 'calendar' | 'clipboard' | 'shield' | 'mail' | 'tag' | 'wrench';
 
@@ -29,7 +30,7 @@ interface NavItem {
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [CommonModule, RouterModule, UiThemeComponent],
+  imports: [CommonModule, RouterModule, UiThemeComponent, LOADING],
   templateUrl: './shell.component.html',
   styleUrls: ['./shell.component.scss']
 })

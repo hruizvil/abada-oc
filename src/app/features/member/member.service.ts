@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, effect, inject } from '@angular/core';
 import { User } from 'firebase/auth';
 import {
   Timestamp,
@@ -26,13 +26,32 @@ export class MemberService {
   private readonly fs = inject(FirestoreService);
   private readonly auth = inject(AuthService);
 
+  /** One profile read per signed-in user, shared by the member and admin shells (an admin hits both). */
+  private readonly profiles = new Map<string, Promise<MemberProfile | null>>();
+
+  constructor() {
+    effect(() => {
+      if (!this.auth.user()) this.profiles.clear(); // signed out: next sign-in reads fresh
+    });
+  }
+
   /**
    * Make sure the signed-in user has a profile doc, creating a minimal one on first
    * sign-in. The server rules let a member create only their OWN doc and never set
    * their own role to admin, so new sign-ups are always plain members. Also publishes
    * the role to AuthService so the header/guard can react without touching Firestore.
    */
-  async ensureProfile(user: User): Promise<MemberProfile | null> {
+  ensureProfile(user: User): Promise<MemberProfile | null> {
+    let pending = this.profiles.get(user.uid);
+    if (!pending) {
+      pending = this.readOrCreateProfile(user);
+      pending.catch(() => this.profiles.delete(user.uid)); // never cache a failure
+      this.profiles.set(user.uid, pending);
+    }
+    return pending;
+  }
+
+  private async readOrCreateProfile(user: User): Promise<MemberProfile | null> {
     const db = this.fs.db;
     if (!db) return null;
 
@@ -64,6 +83,7 @@ export class MemberService {
     const db = this.fs.db;
     if (!db) return;
     await updateDoc(doc(db, 'members', uid), { firstName, lastName });
+    this.profiles.delete(uid); // the shared copy is stale now
   }
 
   /** All class cards belonging to this member (credits are server-managed, read-only here). */

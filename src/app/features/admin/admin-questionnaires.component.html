@@ -4,13 +4,16 @@
     <p>
       @if (cc.data(); as d) {
         {{ d.stats.newQuestionnaires }} new this week · {{ respondents().length }} in total · pick a name to read their answers
-      } @else { Loading responses… }
+      } @else { <app-skel w="260px" h="13px" /> }
     </p>
   </div>
 </div>
 
 @if (cc.error(); as e) {
   <p class="note-error">{{ e }}</p>
+} @else if (cc.loading() && !cc.data()) {
+  <app-slow-note />
+  <section class="card"><app-skel-rows [rows]="4" /></section>
 }
 
 @if (cc.data()) {

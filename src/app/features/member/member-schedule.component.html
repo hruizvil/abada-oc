@@ -7,7 +7,7 @@
 
 <section class="card">
   @if (s.slots() === null) {
-    <p class="empty">Loading the schedule…</p>
+    <app-skel-rows [rows]="5" [avatar]="false" />
   } @else if (days().length === 0) {
     <p class="empty">The schedule isn't available right now.</p>
   } @else {

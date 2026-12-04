@@ -18,7 +18,7 @@
 </div>
 
 @if (blocks() === null) {
-  <p class="loading">Loading the roster…</p>
+  <section class="card"><app-skel-rows [rows]="3" /></section>
 } @else if (blocks()!.length === 0) {
   <section class="card"><p class="empty">No classes on {{ dayLabel().split(',')[0] }}.</p></section>
 } @else {

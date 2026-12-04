@@ -4,6 +4,7 @@ import { AdminDataService } from './admin-data.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { AdminTrial } from './admin-data.model';
 import { initials, shortDate, tone } from '../../shared/ui/format';
+import { LOADING } from '../../shared/ui/loading.component';
 
 interface Respondent {
   i: number;
@@ -27,7 +28,7 @@ interface Answer {
 @Component({
   selector: 'app-admin-questionnaires',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, LOADING],
   templateUrl: './admin-questionnaires.component.html',
   styleUrls: ['./admin-questionnaires.component.scss']
 })

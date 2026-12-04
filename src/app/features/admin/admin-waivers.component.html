@@ -4,7 +4,7 @@
     <p>
       @if (cc.data(); as d) {
         {{ d.waivers.length }} signed · {{ missing().length }} missing before upcoming trials
-      } @else { Loading waivers… }
+      } @else { <app-skel w="260px" h="13px" /> }
     </p>
   </div>
   <div class="acts">
@@ -14,6 +14,9 @@
 
 @if (cc.error(); as e) {
   <p class="note-error">{{ e }}</p>
+} @else if (cc.loading() && !cc.data()) {
+  <app-slow-note />
+  <section class="card"><app-skel-rows [rows]="4" /></section>
 }
 
 @if (cc.data(); as d) {

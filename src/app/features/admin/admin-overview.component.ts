@@ -7,6 +7,7 @@ import { AdminDirectoryService } from './admin-directory.service';
 import { AdminTrial } from './admin-data.model';
 import { initials, longDay, tone } from '../../shared/ui/format';
 import { IconComponent, IconName } from '../../shared/ui/icon.component';
+import { LOADING } from '../../shared/ui/loading.component';
 
 type ActivityKind = 'trial' | 'sale' | 'checkin';
 type ActivityFilter = ActivityKind | 'all';
@@ -37,7 +38,7 @@ interface Attention {
 @Component({
   selector: 'app-admin-overview',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent],
+  imports: [CommonModule, RouterModule, IconComponent, LOADING],
   templateUrl: './admin-overview.component.html'
 })
 export class AdminOverviewComponent {

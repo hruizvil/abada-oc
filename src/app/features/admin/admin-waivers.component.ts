@@ -5,12 +5,13 @@ import { AdminDataService } from './admin-data.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { AdminTrial } from './admin-data.model';
 import { initials, tone } from '../../shared/ui/format';
+import { LOADING } from '../../shared/ui/loading.component';
 
 /** Waivers: booked students with no waiver yet (soonest trial first), and every signed waiver. */
 @Component({
   selector: 'app-admin-waivers',
   standalone: true,
-  imports: [CommonModule, IconComponent, RouterModule],
+  imports: [CommonModule, IconComponent, RouterModule, LOADING],
   templateUrl: './admin-waivers.component.html'
 })
 export class AdminWaiversComponent {

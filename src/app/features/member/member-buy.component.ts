@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { MemberStore } from './member-store.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CardProduct } from './member.model';
+import { LOADING } from '../../shared/ui/loading.component';
 
 /** Buy classes: class cards (Stripe checkout) and monthly memberships (set up in person). */
 @Component({
   selector: 'app-member-buy',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, LOADING],
   templateUrl: './member-buy.component.html',
   styleUrls: ['./member-buy.component.scss']
 })

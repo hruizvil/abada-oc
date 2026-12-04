@@ -1,5 +1,5 @@
 @if (auth.initializing()) {
-  <section class="gate"><p class="muted">Loading…</p></section>
+  <section class="gate"><app-loader label="Signing you in…" /></section>
 } @else if (!auth.isSignedIn()) {
   <section class="gate">
     <div class="signin">

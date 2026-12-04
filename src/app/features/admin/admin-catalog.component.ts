@@ -6,6 +6,7 @@ import { AdminService } from './admin.service';
 import { AdminDirectoryService } from './admin-directory.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CardProduct } from '../member/member.model';
+import { LOADING } from '../../shared/ui/loading.component';
 
 type Mode = 'none' | 'add' | 'edit';
 
@@ -13,7 +14,7 @@ type Mode = 'none' | 'add' | 'edit';
 @Component({
   selector: 'app-admin-catalog',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, IconComponent],
+  imports: [CommonModule, FormsModule, RouterModule, IconComponent, LOADING],
   templateUrl: './admin-catalog.component.html',
   styleUrls: ['./admin-catalog.component.scss']
 })

@@ -5,6 +5,7 @@ import { AdminDataService } from './admin-data.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { Card } from '../member/member.model';
 import { fullDate, initials, shortDate, tone } from '../../shared/ui/format';
+import { LOADING } from '../../shared/ui/loading.component';
 
 type Filter = 'all' | 'active' | 'low' | 'nowaiver';
 
@@ -17,7 +18,7 @@ interface Row extends Person {
 @Component({
   selector: 'app-admin-people',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, LOADING],
   templateUrl: './admin-people.component.html',
   styleUrls: ['./admin-people.component.scss']
 })

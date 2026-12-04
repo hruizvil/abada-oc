@@ -29,7 +29,7 @@
 }
 
 @if (products() === null) {
-  <p class="loading">Loading…</p>
+  <div class="prices"><article class="price"><app-skel w="55%" h="16px" /><app-skel w="40%" h="30px" style="margin: 12px 0" /><app-skel w="70%" h="11px" /><app-skel w="60%" h="11px" style="margin-top: 8px" /></article><article class="price"><app-skel w="55%" h="16px" /><app-skel w="40%" h="30px" style="margin: 12px 0" /><app-skel w="70%" h="11px" /><app-skel w="60%" h="11px" style="margin-top: 8px" /></article><article class="price"><app-skel w="55%" h="16px" /><app-skel w="40%" h="30px" style="margin: 12px 0" /><app-skel w="70%" h="11px" /><app-skel w="60%" h="11px" style="margin-top: 8px" /></article></div>
 } @else if (products()!.length === 0) {
   <section class="card"><p class="empty">No cards yet. Add one to start selling.</p></section>
 } @else {

@@ -50,7 +50,8 @@
 
 @switch (s.state()) {
   @case ('loading') {
-    <p class="loading">Loading your account…</p>
+    <div class="stats three"><div class="stat"><app-skel w="60%" h="11px" /><div class="stat-n"><app-skel w="44px" h="26px" /></div><app-skel w="40%" h="10px" /></div><div class="stat"><app-skel w="60%" h="11px" /><div class="stat-n"><app-skel w="44px" h="26px" /></div><app-skel w="40%" h="10px" /></div><div class="stat"><app-skel w="60%" h="11px" /><div class="stat-n"><app-skel w="44px" h="26px" /></div><app-skel w="40%" h="10px" /></div></div>
+    <section class="card"><app-skel-rows [rows]="3" /></section>
   }
 
   @case ('new') {
@@ -146,7 +147,7 @@
       <div class="right"><span class="meta">Check in when you arrive · uses 1 class</span></div>
     </div>
     @if (s.slots() === null) {
-      <p class="empty">Loading the schedule…</p>
+      <app-skel-rows [rows]="2" [avatar]="false" />
     } @else if (s.todaySlots().length === 0) {
       <p class="empty">No class today. <a class="lnk" routerLink="/member/schedule">See this week's schedule</a></p>
     } @else {

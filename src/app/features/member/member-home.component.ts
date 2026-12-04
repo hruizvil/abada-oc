@@ -5,12 +5,13 @@ import { MemberStore } from './member-store.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { Card } from './member.model';
 import { clock, fullDate, longDay, shortDate } from '../../shared/ui/format';
+import { LOADING } from '../../shared/ui/loading.component';
 
 /** Member home: balance, today's classes with two-tap check-in, and their cards (or the new / out-of-classes views). */
 @Component({
   selector: 'app-member-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent],
+  imports: [CommonModule, RouterModule, IconComponent, LOADING],
   templateUrl: './member-home.component.html',
   styleUrls: ['./member-home.component.scss']
 })

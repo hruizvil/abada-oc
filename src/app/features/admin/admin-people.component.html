@@ -4,7 +4,7 @@
     <p>
       @if (dir.people(); as people) {
         {{ people.length }} {{ people.length === 1 ? 'account' : 'accounts' }} · {{ dir.holders().length }} active cardholders · {{ dir.classesLeft() }} classes left on cards
-      } @else { Loading accounts… }
+      } @else { <app-skel w="280px" h="13px" /> }
     </p>
   </div>
 </div>
@@ -25,7 +25,7 @@
 
 <section class="card">
   @if (dir.people() === null) {
-    <p class="empty">Loading…</p>
+    <app-skel-rows [rows]="5" />
   } @else {
     <div class="tblwrap">
       <table class="tbl">

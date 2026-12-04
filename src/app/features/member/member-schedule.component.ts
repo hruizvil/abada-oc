@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MemberStore } from './member-store.service';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { ClassSlot } from '../../core/services/schedule.service';
+import { LOADING } from '../../shared/ui/loading.component';
 
 interface DayRow {
   day: string;
@@ -14,7 +15,7 @@ interface DayRow {
 @Component({
   selector: 'app-member-schedule',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, LOADING],
   templateUrl: './member-schedule.component.html',
   styleUrls: ['./member-schedule.component.scss']
 })
