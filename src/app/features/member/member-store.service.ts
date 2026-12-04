@@ -297,17 +297,23 @@ export class MemberStore {
     this.buyingId.set(product.id);
     this.error.set(null);
     try {
-      const token = await user.getIdToken();
-      const url = await this.post<{ url?: string }>(
-        'checkout', 'abada-checkout',
-        { idToken: token, catalogId: product.id, origin: location.origin },
-        (cleanup) => (this.checkoutCleanup = cleanup)
-      ).then((d) => d?.url);
-      this.checkoutCleanup = null;
-      // Only follow a Stripe Checkout URL or a redirect back to our own app.
-      if (url && (url.startsWith('https://checkout.stripe.com/') || url.startsWith(location.origin + '/'))) {
-        window.location.href = url; // leaves the loading state on as we go
-        return;
+      // The Apps Script backend can flake on a cold first hit (fast empty response, no session
+      // created). One silent retry — with a force-refreshed token in case the cached one was
+      // stale — self-heals it so the buyer never sees a spurious error. An unpaid session costs
+      // nothing, so retrying is safe.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const token = await user.getIdToken(attempt > 0);
+        const url = await this.post<{ url?: string }>(
+          'checkout', 'abada-checkout',
+          { idToken: token, catalogId: product.id, origin: location.origin },
+          (cleanup) => (this.checkoutCleanup = cleanup)
+        ).then((d) => d?.url);
+        this.checkoutCleanup = null;
+        // Only follow a Stripe Checkout URL or a redirect back to our own app.
+        if (url && (url.startsWith('https://checkout.stripe.com/') || url.startsWith(location.origin + '/'))) {
+          window.location.href = url; // leaves the loading state on as we go
+          return;
+        }
       }
       this.buyingId.set(null);
       this.error.set('Could not reach checkout. Please try again.');
@@ -355,7 +361,9 @@ export class MemberStore {
 
   /**
    * POST a form into a hidden iframe and resolve with the message the Payments web app posts
-   * back (null on a 20s timeout). onStart receives a cleanup so a Back-button return can cancel.
+   * back (null on a 60s timeout). The Apps Script backend can cold-start for 20-30s, so a tighter
+   * budget falsely reports failure after the session was actually created — which also tempts a
+   * re-click and a duplicate session. onStart receives a cleanup so a Back-button return can cancel.
    */
   private post<T>(action: string, type: string, fields: Record<string, string>, onStart?: (cleanup: () => void) => void): Promise<T | null> {
     return new Promise((resolve) => {
@@ -378,7 +386,7 @@ export class MemberStore {
       const timer = setTimeout(() => {
         cleanup();
         resolve(null);
-      }, 20000);
+      }, 60000);
       window.addEventListener('message', onMessage);
       onStart?.(cleanup);
 
