@@ -62,6 +62,9 @@
       "color": "#00b4d8"
     }
   ],
+  "closures": [
+    { "start": "2026-12-21", "end": "2027-01-05", "label": "Winter break" }
+  ],
   "callToAction": {
     "title": "Ready to Start?",
     "description": "Contact us to schedule your free trial class!",
