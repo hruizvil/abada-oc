@@ -12,7 +12,7 @@
 @if (cc.error(); as e) {
   <p class="note-error">{{ e }}</p>
 } @else if (cc.loading() && !cc.data()) {
-  <app-slow-note />
+  <app-load-banner />
   <section class="card"><app-skel-rows [rows]="4" /></section>
 }
 

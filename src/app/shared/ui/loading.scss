@@ -28,11 +28,21 @@
 .skel-av { border-radius: 50%; flex: 0 0 auto; }
 .lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
 
-:host(app-slow-note) {
-  display: block; margin: 0 0 16px; font-size: 13px; color: $brand-ink;
-  visibility: hidden; animation: ld-late 0.3s ease 6s forwards; // appears only on a slow load
-}
 @keyframes ld-late { from { opacity: 0; visibility: visible; } to { opacity: 1; visibility: visible; } }
+
+// Load banner: the first line swaps to the longer-wait line at 8s, in the same spot.
+:host(app-load-banner) {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 16px;
+  background: $brand-wash; border: 1px solid rgba($brand, 0.2); border-radius: 10px;
+  padding: 10px 14px; font-size: 13px; font-weight: 500; color: $brand-ink;
+  animation: ld-in 0.2s ease 0.3s both;
+  .ring.sm { width: 16px; height: 16px; border-width: 2px; flex-shrink: 0; }
+  .msgs { display: grid; }
+  .wait-a, .wait-b { grid-area: 1 / 1; }
+  .wait-a { animation: ld-gone 0s linear 8s forwards; }
+  .wait-b { visibility: hidden; animation: ld-late 0.3s ease 8s forwards; }
+}
+@keyframes ld-gone { to { visibility: hidden; } }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

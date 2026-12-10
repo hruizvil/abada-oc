@@ -7,6 +7,9 @@ type FetchResult = { ok: boolean; data?: AdminData; error?: string };
 
 /** Cached payloads older than this are shown, then quietly replaced by a fresh build. */
 const STALE_MS = 60_000;
+const MAX_ATTEMPTS = 3;
+/** Per attempt; server runs take under 6 s, so this leaves room for a cold start. */
+const ATTEMPT_TIMEOUT_MS = 20_000;
 
 /**
  * Loads the aggregated admin dashboard payload from the Command Center web app. Apps Script
@@ -38,7 +41,14 @@ export class AdminDataService {
     this._error.set(null);
     try {
       const token = await user.getIdToken();
-      const res = await this.fetch(token, force);
+      // Interim until the dashboard reads Firestore: the script hand-off occasionally fails to deliver
+      // (server runs are all <6 s), and a reload always worked, so retry before showing an error.
+      let res = await this.fetch(token, force);
+      for (let attempt = 2; attempt <= MAX_ATTEMPTS && !res.ok && res.error !== 'auth' && res.error !== 'forbidden'; attempt++) {
+        console.warn(`Admin data attempt ${attempt - 1} failed (${res.error ?? 'no data'}); retrying`);
+        await new Promise((r) => setTimeout(r, 1500));
+        res = await this.fetch(token, force);
+      }
       if (res.ok && res.data) {
         this._data.set(res.data);
         this.loaded = true;
@@ -87,7 +97,7 @@ export class AdminDataService {
         if (settled) return;
         cleanup();
         resolve({ ok: false, error: 'timeout' });
-      }, 25000);
+      }, ATTEMPT_TIMEOUT_MS);
       window.addEventListener('message', onMessage);
 
       const form = document.createElement('form');

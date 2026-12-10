@@ -54,14 +54,21 @@ export class SkeletonRowsComponent {
   protected readonly list = computed(() => Array.from({ length: this.rows() }, (_, i) => i));
 }
 
-/** Reassurance that shows only if a load runs past ~6s (the dashboard's Sheets fetch can). */
+/** "Please wait" banner above a page's placeholders; swaps to a longer-wait line after ~8s. */
 @Component({
-  selector: 'app-slow-note',
+  selector: 'app-load-banner',
   standalone: true,
-  template: `Still loading. This can take a few seconds.`,
+  template: `
+    <span class="ring sm" aria-hidden="true"></span>
+    <span class="msgs">
+      <span class="wait-a">Loading your studio data, please wait…</span>
+      <span class="wait-b">Still working on it. This can take up to 30 seconds.</span>
+    </span>
+  `,
   styleUrls: ['./loading.scss'],
+  host: { role: 'status' },
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SlowNoteComponent {}
+export class LoadBannerComponent {}
 
-export const LOADING = [LoaderComponent, SkeletonComponent, SkeletonRowsComponent, SlowNoteComponent] as const;
+export const LOADING = [LoaderComponent, SkeletonComponent, SkeletonRowsComponent, LoadBannerComponent] as const;
