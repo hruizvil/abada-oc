@@ -11,6 +11,9 @@
     <!-- Classes Grid -->
     <section class="classes-section">
       <div class="container">
+        @if (closure(); as c) {
+          <app-closure-note [closure]="c" [centered]="true" />
+        }
         <div class="classes-grid">
           @for (classItem of data.classes; track classItem.id) {
             <div class="class-card" [style.--accent-color]="classItem.color">

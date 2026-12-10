@@ -1,0 +1,26 @@
+@import '../../../assets/styles/variables';
+
+.closure-note {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  background: rgba($primary-color, 0.07);
+  border: 1px solid rgba($primary-color, 0.22);
+  border-radius: 10px;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: darken($primary-color, 22%);
+  margin: 0.5rem 0 0.75rem;
+
+  svg { flex-shrink: 0; margin-top: 1px; color: $primary-color; }
+  strong { font-weight: 600; }
+
+  &.centered {
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto 1.5rem;
+    max-width: 720px;
+  }
+}

@@ -8,6 +8,14 @@ import {
   DELIVERY_FAILED_MESSAGE
 } from '../../core/services/turnstile.service';
 import { strictEmail } from '../../shared/validators/email.validator';
+import { Closure, closureOn, dateKey, weeklyClasses } from '../../core/schedule/class-calendar';
+import { ClosureNoteComponent } from '../../shared/ui/closure-note.component';
+
+function minutes(t: string): number {
+  const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t);
+  if (!m) return 0;
+  return (parseInt(m[1], 10) % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + parseInt(m[2], 10);
+}
 
 interface SlotWeek {
   weekLabel: string;
@@ -17,7 +25,7 @@ interface SlotWeek {
 @Component({
   selector: 'app-book',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClosureNoteComponent],
   templateUrl: './book.component.html',
   styleUrls: ['./book.component.scss']
 })
@@ -28,24 +36,13 @@ export class BookComponent {
   @ViewChild('formSection') formSection!: ElementRef;
   @ViewChild('turnstileHost') turnstileHost?: ElementRef<HTMLElement>;
 
-  private readonly SCHEDULE: Record<string, { day: number; time: string }[]> = {
-    kids: [
-      { day: 1, time: '5:30 PM' }, { day: 2, time: '5:00 PM' },
-      { day: 3, time: '5:30 PM' }, { day: 4, time: '5:00 PM' },
-      { day: 6, time: '10:00 AM' }
-    ],
-    adults: [
-      { day: 1, time: '7:00 PM' }, { day: 2, time: '6:00 PM' },
-      { day: 3, time: '7:00 PM' }, { day: 4, time: '6:00 PM' },
-      { day: 6, time: '11:00 AM' }
-    ]
-  };
-
   registrationForm: FormGroup;
   isSubmitting = signal(false);
   submitSuccess = signal(false);
   submitError = signal<string | null>(null);
   availableSlots = signal<SlotWeek[]>([]);
+  /** Closure the offered times skip over, shown above them. */
+  skippedClosure = signal<Closure | null>(null);
 
   constructor() {
     this.registrationForm = this.fb.group({
@@ -75,42 +72,32 @@ export class BookComponent {
   }
 
   private generateSlots(interestedIn: string): SlotWeek[] {
-    let schedule = this.SCHEDULE[interestedIn];
-    if (!schedule) {
-      if (interestedIn === 'multiple') {
-        schedule = [
-          { day: 1, time: '5:30 PM' }, { day: 1, time: '7:00 PM' },
-          { day: 2, time: '5:00 PM' }, { day: 2, time: '6:00 PM' },
-          { day: 3, time: '5:30 PM' }, { day: 3, time: '7:00 PM' },
-          { day: 4, time: '5:00 PM' }, { day: 4, time: '6:00 PM' },
-          { day: 6, time: '10:00 AM' }, { day: 6, time: '11:00 AM' }
-        ];
-      } else return [];
-    }
+    const ids = interestedIn === 'multiple' ? ['kids', 'adults'] : [interestedIn];
+    const classes = weeklyClasses(ids).sort((x, y) => minutes(x.time) - minutes(y.time));
+    this.skippedClosure.set(null);
+    if (!classes.length) return [];
 
     const DAY_ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const today = new Date();
-    const start = new Date(today);
-    start.setDate(today.getDate() + 7);
-    const end = new Date(today);
-    end.setDate(today.getDate() + 14);
-
+    // Offer the first 8 open days starting a week out; closed days are skipped, not counted.
+    const d = new Date();
+    d.setDate(d.getDate() + 7);
     const weekMap = new Map<string, SlotWeek>();
-    const d = new Date(start);
-    while (d <= end) {
+    for (let openDays = 0, scanned = 0; openDays < 8 && scanned < 120; scanned++, d.setDate(d.getDate() + 1)) {
+      const closed = closureOn(d);
+      if (closed) { if (!this.skippedClosure()) this.skippedClosure.set(closed); continue; }
+      openDays++;
       const dow = d.getDay();
       const mon = new Date(d);
       mon.setDate(d.getDate() - (dow === 0 ? 6 : dow - 1));
-      const weekKey = mon.toISOString().split('T')[0];
+      const weekKey = dateKey(mon);
       const weekLabel = 'Week of ' + mon.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 
-      for (const s of schedule.filter(x => x.day === dow)) {
+      for (const s of classes.filter(x => x.day === dow)) {
         if (!weekMap.has(weekKey)) weekMap.set(weekKey, { weekLabel, slots: [] });
         const dateLabel = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         const value = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + ' at ' + s.time;
         weekMap.get(weekKey)!.slots.push({ dayAbbr: DAY_ABBR[dow], dateLabel, time: s.time, value });
       }
-      d.setDate(d.getDate() + 1);
     }
     return Array.from(weekMap.values());
   }
@@ -200,6 +187,7 @@ export class BookComponent {
     this.isSubmitting.set(false);
     this.registrationForm.reset();
     this.availableSlots.set([]);
+    this.skippedClosure.set(null);
     this.scrollToForm();
   }
 

@@ -5,6 +5,9 @@ import { environment } from '../../../environments/environment';
 
 type FetchResult = { ok: boolean; data?: AdminData; error?: string };
 
+/** Cached payloads older than this are shown, then quietly replaced by a fresh build. */
+const STALE_MS = 60_000;
+
 /**
  * Loads the aggregated admin dashboard payload from the Command Center web app. Apps Script
  * can't do CORS, so — like checkout/check-in — we POST the Firebase ID token into a hidden
@@ -39,6 +42,7 @@ export class AdminDataService {
       if (res.ok && res.data) {
         this._data.set(res.data);
         this.loaded = true;
+        if (!force && Date.now() - (res.data.builtAt ?? 0) > STALE_MS) void this.refreshQuietly(token);
       } else if (res.error === 'auth') {
         this._error.set('Admin data isn’t connected yet — it needs a one-time authorization (see setup).');
       } else if (res.error === 'forbidden') {
@@ -51,6 +55,12 @@ export class AdminDataService {
     } finally {
       this._loading.set(false);
     }
+  }
+
+  /** Swap in a fresh build behind the cached one; failures keep the cached data on screen. */
+  private async refreshQuietly(token: string): Promise<void> {
+    const res = await this.fetch(token, true);
+    if (res.ok && res.data) this._data.set(res.data);
   }
 
   private fetch(token: string, fresh = false): Promise<FetchResult> {

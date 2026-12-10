@@ -53,6 +53,8 @@ export interface AdminLinks {
 
 export interface AdminData {
   asOf: string;
+  /** Epoch ms when the server built this payload. */
+  builtAt?: number;
   reviewLink: string;
   links: AdminLinks;
   stats: { trialsThisWeek: number; today: number; missingWaivers: number; newQuestionnaires: number };

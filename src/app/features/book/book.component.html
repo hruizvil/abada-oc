@@ -123,6 +123,9 @@
                   @if (registrationForm.get('interestedIn')?.value === 'multiple') {
                     <p class="slot-hint">Please pick a time that works for your family. Since you're registering multiple members, use the <strong>"Anything else we should know?"</strong> field below to tell us who's joining and their ages.</p>
                   }
+                  @if (skippedClosure(); as closure) {
+                    <app-closure-note [closure]="closure" />
+                  }
                   <div class="slot-weeks">
                     @for (week of availableSlots(); track week.weekLabel) {
                       <div class="slot-week">
